@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "ebm-summarizer"
+version = "0.1.0"
+description = "Structured EBM summaries from PubMed articles — PICO, risk of bias, clinical bottom line."
+authors = [{ name = "Abu Suraih" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["EBM", "PubMed", "evidence-based-medicine", "PICO", "clinical", "AI", "medicine"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+
+dependencies = [
+    "click>=8",
+    "rich>=13",`n    "defusedxml>=0.7",
+]
+
+[project.scripts]
+ebm-summarizer = "ebm_summarizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/ebm-summarizer"
+Issues   = "https://github.com/your-username/ebm-summarizer/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ebm_summarizer*"]
